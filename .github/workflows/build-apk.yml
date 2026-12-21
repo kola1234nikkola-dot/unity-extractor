@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Universal Android APK
 on:
   push:
     branches: [ "main" ]
@@ -15,9 +15,9 @@ jobs:
       - run: dotnet restore
       - name: Generate Keystore
         run: keytool -genkeypair -v -keystore release.keystore -alias unityext -keyalg RSA -keysize 2048 -validity 10000 -storepass pass1234 -keypass pass1234 -dname "CN=UnityExtractor, OU=Dev, O=App, L=City, S=State, C=RU"
-      - name: Build Signed APK
+      - name: Build Signed Universal APK
         run: dotnet publish -f net10.0-android -c Release -p:AndroidPackageFormat=apk -p:AndroidKeyStore=true -p:AndroidSigningKeyStore=release.keystore -p:AndroidSigningKeyAlias=unityext -p:AndroidSigningKeyPass=pass1234 -p:AndroidSigningStorePass=pass1234
       - uses: actions/upload-artifact@v4
         with:
-          name: UnityExtractor-Android-APK
+          name: UnityExtractor-Universal-APK
           path: bin/Release/net10.0-android/**/*-Signed.apk
