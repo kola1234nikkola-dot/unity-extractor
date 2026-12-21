@@ -87,7 +87,8 @@ public partial class MainPage : ContentPage
                         if (typeId == AssetClassID.Texture2D)
                         {
                             var texFile = TextureFile.ReadTextureFile(baseField);
-                            byte[] bgraData = texFile.DecodeTextureRaw(texFile.GetTextureData(afileInst));
+                            texFile.FillPictureData(afileInst);
+                            byte[] bgraData = texFile.DecodeTextureRaw(texFile.pictureData);
                             if (bgraData != null && bgraData.Length > 0 && texFile.m_Width > 0 && texFile.m_Height > 0)
                             {
                                 using var bitmap = new SKBitmap(texFile.m_Width, texFile.m_Height, SKColorType.Bgra8888, SKAlphaType.Unpremul);
@@ -114,7 +115,7 @@ public partial class MainPage : ContentPage
                                 using var fs = File.OpenRead(resPath);
                                 fs.Seek(offset, SeekOrigin.Begin);
                                 byte[] audioBytes = new byte[size];
-                                fs.Read(audioBytes, 0, (int)size);
+                                fs.ReadExactly(audioBytes);
                                 File.WriteAllBytes(Path.Combine(audioDir, $"{name}_{info.PathId}.fsb"), audioBytes);
                                 countAudio++;
                             }
