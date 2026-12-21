@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UnityExtractorApp.MainPage"
+             Title="Unity Asset Extractor">
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+        <Label Text="Распаковщик игр Unity" FontSize="26" HorizontalOptions="Center" FontAttributes="Bold" />
+        <Label Text="Поддерживаются .apk, .xapk, .apks и .zip" FontSize="14" TextColor="Gray" HorizontalOptions="Center" />
+        <Button x:Name="PickFileBtn" Text="Выбрать файл игры" Clicked="OnPickFileClicked" HeightRequest="55" BackgroundColor="#512BD4" TextColor="White" FontAttributes="Bold" CornerRadius="12" />
+        <ActivityIndicator x:Name="LoadingSpinner" IsRunning="False" IsVisible="False" Color="#512BD4" />
+        <Label x:Name="StatusLabel" Text="Готов к работе" HorizontalOptions="Center" HorizontalTextAlignment="Center" FontSize="15" />
+    </VerticalStackLayout>
+</ContentPage>

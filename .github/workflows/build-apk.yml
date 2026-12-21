@@ -1,0 +1,20 @@
+name: Build Android APK
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet workload install maui-android
+      - run: dotnet restore
+      - run: dotnet publish -f net8.0-android -c Release -p:AndroidPackageFormat=apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UnityExtractor-Android-APK
+          path: bin/Release/net8.0-android/publish/*-Signed.apk
